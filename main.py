@@ -13,6 +13,9 @@ goes past the obvious egg, cheese or chili oil additions. The
 sentence carries the bowl through sound (sizzles), colour
 (brick-red), aroma (sweet-smoky), texture (glossy strands) and
 taste (deep-savoury), in one sentence inside the 1-180 gate.
+
+Revision: the gate check below also rejects a second sentence
+ending, so the written entry stays exactly one sentence.
 """
 
 import os
@@ -28,6 +31,9 @@ ENTRY = (
 def main():
     if not 1 <= len(ENTRY) <= 180 or not ENTRY.strip():
         print("entry outside the 1-180 character gate", file=sys.stderr)
+        return 1
+    if ENTRY.count(".") != 1 or not ENTRY.endswith("."):
+        print("entry is not exactly one sentence", file=sys.stderr)
         return 1
     out_dir = (
         os.environ.get("MAKEFUN_OUTPUT_DIR")
